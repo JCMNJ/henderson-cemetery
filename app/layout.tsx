@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   description:
     "Historical preservation archive and burial records for Henderson Cemetery in Harmarville, Pennsylvania.",
   alternates: {
-    canonical: "https://www.hendersoncemetery.com",
+    canonical: "./",
   },
   openGraph: {
     title: "Henderson Cemetery Preserving Our History",

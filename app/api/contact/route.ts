@@ -47,11 +47,17 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Email address is invalid." }, { status: 400 });
     }
 
-    const apiKey = process.env.RESEND_API_KEY;
-    const to = process.env.CONTACT_TO_EMAIL;
-    const from = process.env.CONTACT_FROM_EMAIL;
+    const apiKey = process.env.RESEND_API_KEY?.trim();
+    const to = process.env.CONTACT_TO_EMAIL?.trim();
+    const from = process.env.CONTACT_FROM_EMAIL?.trim();
 
     if (!apiKey || !to || !from) {
+      const missing = [
+        !apiKey && "RESEND_API_KEY",
+        !to && "CONTACT_TO_EMAIL",
+        !from && "CONTACT_FROM_EMAIL",
+      ].filter(Boolean);
+      console.error("Missing contact configuration:", missing.join(", "));
       return NextResponse.json(
         { error: "Contact email service is not configured." },
         { status: 500 }
